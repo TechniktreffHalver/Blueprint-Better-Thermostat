@@ -1,0 +1,622 @@
+blueprint:
+  name: Better Thermostat – Zeitplan (Preset-Modi)
+  description: >-
+    Schaltet ein Better Thermostat nach einem konfigurierbaren Zeitplan
+    (Wochentage und Uhrzeit) in einen ausgewählten Preset-Modus.
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  input:
+    thermostat:
+      name: Better Thermostat
+      description: Wähle das Better Thermostat aus, das nach Zeitplan gesteuert werden soll.
+      selector:
+        entity:
+          domain: climate
+          integration: better_thermostat
+
+    schedule_1:
+      name: Zeitplan 1
+      icon: mdi:clock-outline
+      collapsed: false
+      input:
+        schedule_1_enabled:
+          name: Aktiviert
+          default: true
+          selector:
+            boolean: {}
+        schedule_1_days:
+          name: Wochentage
+          default:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+          selector:
+            select:
+              multiple: true
+              mode: dropdown
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        schedule_1_time:
+          name: Uhrzeit
+          default: "12:00:00"
+          selector:
+            time: {}
+        schedule_1_preset:
+          name: Preset-Modus
+          default: "none"
+          selector:
+            select:
+              custom_value: true
+              options:
+                - label: Normal (none)
+                  value: "none"
+                - label: Eco (eco)
+                  value: eco
+                - label: Boost (boost)
+                  value: boost
+                - label: Abwesend (away)
+                  value: away
+                - label: Komfort (comfort)
+                  value: comfort
+                - label: Schlafen (sleep)
+                  value: sleep
+                - label: Aktivität (activity)
+                  value: activity
+
+    schedule_2:
+      name: Zeitplan 2
+      icon: mdi:clock-outline
+      collapsed: true
+      input:
+        schedule_2_enabled:
+          name: Aktiviert
+          default: false
+          selector:
+            boolean: {}
+        schedule_2_days:
+          name: Wochentage
+          default:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+          selector:
+            select:
+              multiple: true
+              mode: dropdown
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        schedule_2_time:
+          name: Uhrzeit
+          default: "12:00:00"
+          selector:
+            time: {}
+        schedule_2_preset:
+          name: Preset-Modus
+          default: "none"
+          selector:
+            select:
+              custom_value: true
+              options:
+                - label: Normal (none)
+                  value: "none"
+                - label: Eco (eco)
+                  value: eco
+                - label: Boost (boost)
+                  value: boost
+                - label: Abwesend (away)
+                  value: away
+                - label: Komfort (comfort)
+                  value: comfort
+                - label: Schlafen (sleep)
+                  value: sleep
+                - label: Aktivität (activity)
+                  value: activity
+
+    schedule_3:
+      name: Zeitplan 3
+      icon: mdi:clock-outline
+      collapsed: true
+      input:
+        schedule_3_enabled:
+          name: Aktiviert
+          default: false
+          selector:
+            boolean: {}
+        schedule_3_days:
+          name: Wochentage
+          default:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+          selector:
+            select:
+              multiple: true
+              mode: dropdown
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        schedule_3_time:
+          name: Uhrzeit
+          default: "12:00:00"
+          selector:
+            time: {}
+        schedule_3_preset:
+          name: Preset-Modus
+          default: "none"
+          selector:
+            select:
+              custom_value: true
+              options:
+                - label: Normal (none)
+                  value: "none"
+                - label: Eco (eco)
+                  value: eco
+                - label: Boost (boost)
+                  value: boost
+                - label: Abwesend (away)
+                  value: away
+                - label: Komfort (comfort)
+                  value: comfort
+                - label: Schlafen (sleep)
+                  value: sleep
+                - label: Aktivität (activity)
+                  value: activity
+
+    schedule_4:
+      name: Zeitplan 4
+      icon: mdi:clock-outline
+      collapsed: true
+      input:
+        schedule_4_enabled:
+          name: Aktiviert
+          default: false
+          selector:
+            boolean: {}
+        schedule_4_days:
+          name: Wochentage
+          default:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+          selector:
+            select:
+              multiple: true
+              mode: dropdown
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        schedule_4_time:
+          name: Uhrzeit
+          default: "12:00:00"
+          selector:
+            time: {}
+        schedule_4_preset:
+          name: Preset-Modus
+          default: "none"
+          selector:
+            select:
+              custom_value: true
+              options:
+                - label: Normal (none)
+                  value: "none"
+                - label: Eco (eco)
+                  value: eco
+                - label: Boost (boost)
+                  value: boost
+                - label: Abwesend (away)
+                  value: away
+                - label: Komfort (comfort)
+                  value: comfort
+                - label: Schlafen (sleep)
+                  value: sleep
+                - label: Aktivität (activity)
+                  value: activity
+
+    schedule_5:
+      name: Zeitplan 5
+      icon: mdi:clock-outline
+      collapsed: true
+      input:
+        schedule_5_enabled:
+          name: Aktiviert
+          default: false
+          selector:
+            boolean: {}
+        schedule_5_days:
+          name: Wochentage
+          default:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+          selector:
+            select:
+              multiple: true
+              mode: dropdown
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        schedule_5_time:
+          name: Uhrzeit
+          default: "12:00:00"
+          selector:
+            time: {}
+        schedule_5_preset:
+          name: Preset-Modus
+          default: "none"
+          selector:
+            select:
+              custom_value: true
+              options:
+                - label: Normal (none)
+                  value: "none"
+                - label: Eco (eco)
+                  value: eco
+                - label: Boost (boost)
+                  value: boost
+                - label: Abwesend (away)
+                  value: away
+                - label: Komfort (comfort)
+                  value: comfort
+                - label: Schlafen (sleep)
+                  value: sleep
+                - label: Aktivität (activity)
+                  value: activity
+
+    schedule_6:
+      name: Zeitplan 6
+      icon: mdi:clock-outline
+      collapsed: true
+      input:
+        schedule_6_enabled:
+          name: Aktiviert
+          default: false
+          selector:
+            boolean: {}
+        schedule_6_days:
+          name: Wochentage
+          default:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+          selector:
+            select:
+              multiple: true
+              mode: dropdown
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        schedule_6_time:
+          name: Uhrzeit
+          default: "12:00:00"
+          selector:
+            time: {}
+        schedule_6_preset:
+          name: Preset-Modus
+          default: "none"
+          selector:
+            select:
+              custom_value: true
+              options:
+                - label: Normal (none)
+                  value: "none"
+                - label: Eco (eco)
+                  value: eco
+                - label: Boost (boost)
+                  value: boost
+                - label: Abwesend (away)
+                  value: away
+                - label: Komfort (comfort)
+                  value: comfort
+                - label: Schlafen (sleep)
+                  value: sleep
+                - label: Aktivität (activity)
+                  value: activity
+
+    schedule_7:
+      name: Zeitplan 7
+      icon: mdi:clock-outline
+      collapsed: true
+      input:
+        schedule_7_enabled:
+          name: Aktiviert
+          default: false
+          selector:
+            boolean: {}
+        schedule_7_days:
+          name: Wochentage
+          default:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+          selector:
+            select:
+              multiple: true
+              mode: dropdown
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        schedule_7_time:
+          name: Uhrzeit
+          default: "12:00:00"
+          selector:
+            time: {}
+        schedule_7_preset:
+          name: Preset-Modus
+          default: "none"
+          selector:
+            select:
+              custom_value: true
+              options:
+                - label: Normal (none)
+                  value: "none"
+                - label: Eco (eco)
+                  value: eco
+                - label: Boost (boost)
+                  value: boost
+                - label: Abwesend (away)
+                  value: away
+                - label: Komfort (comfort)
+                  value: comfort
+                - label: Schlafen (sleep)
+                  value: sleep
+                - label: Aktivität (activity)
+                  value: activity
+
+    schedule_8:
+      name: Zeitplan 8
+      icon: mdi:clock-outline
+      collapsed: true
+      input:
+        schedule_8_enabled:
+          name: Aktiviert
+          default: false
+          selector:
+            boolean: {}
+        schedule_8_days:
+          name: Wochentage
+          default:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+          selector:
+            select:
+              multiple: true
+              mode: dropdown
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        schedule_8_time:
+          name: Uhrzeit
+          default: "12:00:00"
+          selector:
+            time: {}
+        schedule_8_preset:
+          name: Preset-Modus
+          default: "none"
+          selector:
+            select:
+              custom_value: true
+              options:
+                - label: Normal (none)
+                  value: "none"
+                - label: Eco (eco)
+                  value: eco
+                - label: Boost (boost)
+                  value: boost
+                - label: Abwesend (away)
+                  value: away
+                - label: Komfort (comfort)
+                  value: comfort
+                - label: Schlafen (sleep)
+                  value: sleep
+                - label: Aktivität (activity)
+                  value: activity
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: time
+    at: !input schedule_1_time
+    id: schedule_1
+  - trigger: time
+    at: !input schedule_2_time
+    id: schedule_2
+  - trigger: time
+    at: !input schedule_3_time
+    id: schedule_3
+  - trigger: time
+    at: !input schedule_4_time
+    id: schedule_4
+  - trigger: time
+    at: !input schedule_5_time
+    id: schedule_5
+  - trigger: time
+    at: !input schedule_6_time
+    id: schedule_6
+  - trigger: time
+    at: !input schedule_7_time
+    id: schedule_7
+  - trigger: time
+    at: !input schedule_8_time
+    id: schedule_8
+
+variables:
+  today: "{{ ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][now().weekday()] }}"
+  schedules:
+    schedule_1:
+      enabled: !input schedule_1_enabled
+      days: !input schedule_1_days
+      preset: !input schedule_1_preset
+    schedule_2:
+      enabled: !input schedule_2_enabled
+      days: !input schedule_2_days
+      preset: !input schedule_2_preset
+    schedule_3:
+      enabled: !input schedule_3_enabled
+      days: !input schedule_3_days
+      preset: !input schedule_3_preset
+    schedule_4:
+      enabled: !input schedule_4_enabled
+      days: !input schedule_4_days
+      preset: !input schedule_4_preset
+    schedule_5:
+      enabled: !input schedule_5_enabled
+      days: !input schedule_5_days
+      preset: !input schedule_5_preset
+    schedule_6:
+      enabled: !input schedule_6_enabled
+      days: !input schedule_6_days
+      preset: !input schedule_6_preset
+    schedule_7:
+      enabled: !input schedule_7_enabled
+      days: !input schedule_7_days
+      preset: !input schedule_7_preset
+    schedule_8:
+      enabled: !input schedule_8_enabled
+      days: !input schedule_8_days
+      preset: !input schedule_8_preset
+
+conditions:
+  - condition: template
+    value_template: >-
+      {% set active = schedules.get(trigger.id) %}
+      {{ active is not none and active.enabled and today in active.days }}
+
+actions:
+  - action: climate.set_preset_mode
+    target:
+      entity_id: !input thermostat
+    data:
+      preset_mode: "{{ schedules[trigger.id].preset }}"
